@@ -1,0 +1,13 @@
+# What CI installs, pinned with hashes in requirements.lock:
+#   uv pip compile --universal --python-version 3.12 --generate-hashes requirements.in -o requirements.lock
+numpy
+onnxruntime
+rasterio
+scipy
+shapely
+pillow
+hatchling
+mypy
+playwright
+pytest
+ruff

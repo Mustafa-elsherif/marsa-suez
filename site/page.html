@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="[[lang]]" dir="[[dir]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[title]]</title>
+<meta name="description" content="[[description]]">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="[[title]]">
+<meta property="og:description" content="[[description]]">
+<meta property="og:image" content="[[home]]pictures/card.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="[[home]][[path]]">
+<link rel="alternate" hreflang="en" href="[[home]]">
+<link rel="alternate" hreflang="ar" href="[[home]]ar/">
+<link rel="icon" href="[[root]]mark.svg" type="image/svg+xml">
+<link rel="preload" href="[[root]]fonts/[[font]]" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="[[root]]style.css">
+</head>
+<body data-root="[[root]]">
+<a class="skip" href="#chart">[[skip]]</a>
+
+<header class="mast">
+  <a class="name" href="./" aria-label="Marsa">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><use href="[[root]]mark.svg#mark"/></svg>
+    <span>[[name]]</span>
+  </a>
+  <nav>
+    <a href="https://github.com/Mustafa-elsherif/marsa-suez">[[code]]</a>
+    <a href="[[other_href]]" lang="[[other_lang]]" hreflang="[[other_lang]]">[[other_name]]</a>
+  </nav>
+</header>
+
+<main>
+<section class="queue" aria-labelledby="title">
+  <div class="view" id="wipe">
+    <picture>
+      <source media="(max-width: 860px)" srcset="[[root]]pictures/suez-2021-03-29-tall.webp">
+      <img src="[[root]]pictures/suez-2021-03-29-2400.webp" srcset="[[root]]pictures/suez-2021-03-29-1400.webp 1400w, [[root]]pictures/suez-2021-03-29-2400.webp 2400w, [[root]]pictures/suez-2021-03-29-3600.webp 3600w" sizes="100vw" width="3600" height="2025" alt="[[alt_after]]" fetchpriority="high">
+    </picture>
+    <picture class="before">
+      <source media="(max-width: 860px)" srcset="[[root]]pictures/suez-2021-03-19-tall.webp">
+      <img src="[[root]]pictures/suez-2021-03-19-2400.webp" srcset="[[root]]pictures/suez-2021-03-19-1400.webp 1400w, [[root]]pictures/suez-2021-03-19-2400.webp 2400w, [[root]]pictures/suez-2021-03-19-3600.webp 3600w" sizes="100vw" width="3600" height="2025" alt="[[alt_before]]">
+    </picture>
+    <svg class="found a" viewBox="0 0 3600 2025" preserveAspectRatio="xMinYMin slice" aria-hidden="true" hidden></svg>
+    <svg class="found b" viewBox="0 0 3600 2025" preserveAspectRatio="xMinYMin slice" aria-hidden="true" hidden></svg>
+    <span class="edge" aria-hidden="true"></span>
+    <p class="date date-before"><b>[[before_day]]</b> [[before_ships]]</p>
+    <p class="date date-after"><b>[[after_day]]</b> [[after_ships]]</p>
+    <input id="wipe-at" type="range" min="0" max="100" value="22" step="0.5" aria-label="[[wipe_label]]">
+  </div>
+  <div class="block">
+    <p class="where">[[where]]</p>
+    <h1 id="title">[[headline]]</h1>
+    <p class="made">[[made]]</p>
+    <p>[[lead]]</p>
+    <button id="mark" type="button" aria-pressed="false">[[mark_ships]]</button>
+  </div>
+</section>
+
+<section class="chart" id="chart" aria-labelledby="chart-title">
+  <div class="words">
+    <h2 id="chart-title">[[chart_title]]</h2>
+    <p>[[chart_text]]</p>
+    <fieldset class="areas">
+      <legend>[[chart_which]]</legend>
+      <label><input type="radio" name="area" value="anchorage" checked><span>[[anchorage]]</span></label>
+      <label><input type="radio" name="area" value="lakes"><span>[[lakes]]</span></label>
+    </fieldset>
+    <output class="now" id="now" aria-live="polite"></output>
+    <div class="steps">
+      <button type="button" id="back" aria-label="[[previous]]"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg></button>
+      <button type="button" id="next" aria-label="[[following]]"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button>
+      <button type="button" id="all" aria-pressed="false">[[all_days]]</button>
+    </div>
+    <ul class="days" id="events"></ul>
+    <ul class="key">
+      <li><svg viewBox="0 0 44 14" aria-hidden="true"><path class="hull" d="M4 3h29l7 4-7 4H4z"/></svg>[[key_ship]]</li>
+      <li><svg viewBox="0 0 44 14" aria-hidden="true"><path class="hull giant" d="M1 2h34l8 5-8 5H1z"/></svg>[[key_giant]]</li>
+      <li><svg viewBox="0 0 44 14" aria-hidden="true"><rect class="near" width="44" height="14"/></svg>[[key_near]]</li>
+    </ul>
+  </div>
+  <figure class="sheet">
+    <canvas id="sheet" role="img" aria-label="[[sheet_label]]"></canvas>
+    <p class="tip" id="tip" hidden></p>
+  </figure>
+  <div class="strip">
+    <canvas id="strip" aria-hidden="true"></canvas>
+    <input id="day" type="range" min="0" max="1" value="0" aria-label="[[day_label]]">
+  </div>
+</section>
+
+<section class="held" aria-labelledby="held-title">
+  <div class="words">
+    <h2 id="held-title">[[held_title]]</h2>
+    <p>[[held_text]]</p>
+    <p>[[held_more]]</p>
+  </div>
+  <div class="reel">
+    <figure id="held-big">
+      <img alt="" width="320" height="320">
+      <figcaption></figcaption>
+    </figure>
+    <ol id="held-all"></ol>
+  </div>
+</section>
+
+<section class="traffic" aria-labelledby="traffic-title">
+  <div class="words">
+    <h2 id="traffic-title">[[traffic_title]]</h2>
+    <p>[[traffic_text]]</p>
+  </div>
+  <figure>
+    <figcaption>
+      <b>[[traffic_unit]]</b>
+      <span class="k k-day">[[k_day]]</span>
+      <span class="k k-year">[[k_year]]</span>
+      <span class="k k-official">[[k_official]]</span>
+    </figcaption>
+    <div id="traffic"></div>
+  </figure>
+  <div class="reading">
+    <p>[[traffic_a]]</p>
+    <p>[[traffic_b]]</p>
+    <p>[[traffic_c]]</p>
+  </div>
+  <details>
+    <summary>[[table_open]]</summary>
+    <div class="scroll"><table id="years"></table></div>
+  </details>
+</section>
+
+<section class="method" aria-labelledby="method-title">
+  <h2 id="method-title">[[method_title]]</h2>
+  <ol class="how">
+    <li><img src="[[root]]pictures/how-colour.webp" width="480" height="360" loading="lazy" alt="[[how1_alt]]"><p>[[how1]]</p></li>
+    <li><img src="[[root]]pictures/how-infrared.webp" width="480" height="360" loading="lazy" alt="[[how2_alt]]"><p>[[how2]]</p></li>
+    <li><img src="[[root]]pictures/how-marks.webp" width="480" height="360" loading="lazy" alt="[[how3_alt]]"><p>[[how3]]</p></li>
+  </ol>
+  <div class="notes">
+    <section><h3>[[check_title]]</h3><p>[[check]]</p></section>
+    <section><h3>[[caution_title]]</h3><ul><li>[[caution_a]]</li><li>[[caution_b]]</li><li>[[caution_c]]</li><li>[[caution_d]]</li></ul></section>
+  </div>
+</section>
+
+<section class="take" aria-labelledby="take-title">
+  <h2 id="take-title">[[take_title]]</h2>
+  <p>[[take_text]]</p>
+  <pre dir="ltr" tabindex="0"><code>pip install git+https://github.com/Mustafa-elsherif/marsa-suez
+marsa day anchorage 2021-03-29</code></pre>
+  <ul class="files">
+    <li><a href="[[root]]data/anchorage-days.csv">[[file_ad]]</a></li>
+    <li><a href="[[root]]data/anchorage-ships.csv">[[file_as]]</a></li>
+    <li><a href="[[root]]data/lakes-days.csv">[[file_ld]]</a></li>
+    <li><a href="[[root]]data/lakes-ships.csv">[[file_ls]]</a></li>
+    <li><a href="[[root]]data/transits.csv">[[file_t]]</a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>[[by]]</p>
+  <p>[[credit]]</p>
+</footer>
+<script type="application/json" id="texts">[[script_texts]]</script>
+<script type="module" src="[[root]]page.js"></script>
+</body>
+</html>

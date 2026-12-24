@@ -77,9 +77,8 @@ def is_fixed(mark: detect.Mark, known: tuple[Spot, ...]) -> bool:
     return False
 
 
-def glare(picture: np.ndarray, water: np.ndarray, open_water: np.ndarray) -> float:
+def glare(ground: tuple[np.ndarray, np.ndarray] | None, open_water: np.ndarray) -> float:
     """Share of the open water whose brightness is uneven even without ships."""
-    ground = detect.background(picture, water)
     if ground is None:
         return 1.0
     middle = slice(detect.BLOCK // 2, None, detect.BLOCK)
@@ -105,7 +104,8 @@ def look(
 ) -> tuple[Day, list[Ship]]:
     """Counts one day. The picture is eight-bit near-infrared, zero on land."""
     water, clear = open_water(area)
-    found = detect.marks(picture, water, clear)
+    ground = detect.background(picture, water)
+    found = detect.marks(picture, water, clear, ground)
     chance = judge.ship_probability(detect.chips(picture, found))
     known = spots(area.name) if known is None else known
     ships = []
@@ -126,7 +126,7 @@ def look(
     size = clear.sum()
     seen = float((clear & (picture > 0)).sum() / size)
     cloud = float((clear & detect.cloudy(classes, picture.shape)).sum() / size)
-    shine = glare(picture, water, clear)
+    shine = glare(ground, clear)
     usable = seen >= LEAST_SEEN and cloud < MOST_CLOUD and shine < MOST_GLARE
     counted = [s for s in ships if s.length >= COUNTED]
     return (

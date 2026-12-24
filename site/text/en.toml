@@ -1,0 +1,129 @@
+lang = "en"
+dir = "ltr"
+path = ""
+font = "commissioner.woff2"
+other_href = "ar/"
+other_lang = "ar"
+other_name = "العربية"
+name = "Marsa"
+title = "Marsa: ships waiting for the Suez Canal, counted from space"
+description = "Every clear satellite picture of the Suez anchorage and the Bitter Lakes since 2017, with each ship of 100 metres or more counted and measured."
+skip = "Skip to the chart"
+code = "Code"
+
+where = "Gulf of Suez"
+headline = "Ships waiting for the Suez Canal"
+made = "Counted from {pictures} satellite pictures, {first} to {last}"
+lead = "On {day_blocked} the Ever Given had closed the canal for six days, and {queue_blocked} ships lay at anchor south of it. Ten days earlier there were {queue_before}."
+alt_after = "Satellite photograph of the sea south of Suez on 29 March 2021 with more than a hundred ships at anchor between two desert shores."
+alt_before = "The same water ten days earlier with few ships."
+before_day = "19 March 2021"
+before_ships = "{queue_before} ships"
+after_day = "29 March 2021"
+after_ships = "{queue_blocked} ships"
+wipe_label = "Compare the two days"
+mark_ships = "Mark the ships"
+
+chart_title = "Look at any day"
+chart_text = "The satellites pass every five days, about 10:40 in the morning by Egypt's winter time. Pull along the years to see where every ship lay, how long she was and which way she pointed."
+chart_which = "Water"
+anchorage = "Suez anchorage"
+lakes = "Bitter Lakes"
+previous = "Earlier day"
+following = "Later day"
+all_days = "All days at once"
+key_ship = "Ship of 100 m or more, drawn three times her size"
+key_giant = "Ship of about 300 m or more"
+key_near = "Too near the shore to count"
+sheet_label = "Chart of the chosen water with the ships of the chosen day"
+day_label = "Day"
+
+held_title = "Three months at anchor"
+held_text = "The canal kept the Ever Given in the Great Bitter Lake until her owners settled. She was in all {held_pictures} pictures taken in that time, turning around her anchor with the wind."
+held_more = "She is also the ruler of this project: her papers say 399.94 metres, and these pictures give {held_length}. She sailed on 7 July 2021, an hour or so after the picture of that day."
+
+traffic_title = "The canal emptied, and it is filling again"
+traffic_text = "Ships cross the Bitter Lakes halfway through the canal, so the number there at one moment tells how busy it is. Set against the canal's own yearly figures it follows them closely (correlation {r})."
+traffic_unit = "Ships a day through the canal"
+k_day = "Read from one picture"
+k_year = "Mean of the year, with its 95% range"
+k_official = "Reported by the canal: years as lines, months as rings"
+traffic_a = "From February 2024, after the attacks in the Red Sea, the lakes held {lakes_fell}% fewer ships than in 2023: {lakes_crisis} on average where there had been {lakes_before}."
+traffic_b = "The queue at Suez hardly shows it. The largest ships went round Africa, down {giants_fell}% at the anchorage, while the total there did not fall. A full anchorage is not a busy canal."
+traffic_c = "Since {since} the lakes have held {lakes_lately} ships on average, against {lakes_year_before} in the same months a year before."
+table_open = "The yearly figures as a table"
+
+method_title = "How a ship is found"
+how1 = "One picture from Sentinel-2, a pair of European satellites whose archive is free for all. A pixel is ten metres."
+how1_alt = "Dark blue water with two ships and a patch of cloud."
+how2 = "The same moment in near-infrared. Water swallows this light and steel sends it back, so hulls stand out. Clouds do too."
+how2_alt = "The same place in grey: water nearly black, ships and clouds white."
+how3 = "Every bright mark is measured. A small neural network, trained on {labels} marks labelled by hand, keeps the ships and drops clouds, foam and wakes."
+how3_alt = "The same place as a chart: two ships ringed with their lengths of 276 and 136 metres, and crosses on the pieces of cloud."
+check_title = "How often it is right"
+check = "After the program was finished, 24 windows of five kilometres with ships in them were drawn at random from usable days and gone through by eye. They held {check_ships} ships of 100 metres or more. The program found all of them, and marked 3 things that were not ships: a pipe, and two pieces of a jetty."
+caution_title = "Cautions"
+caution_a = "A picture is one moment. The canal sails in convoys, so a single day says little and a mean of many says more."
+caution_b = "From May to August the sun's reflection hides ships on most days. Those days are left out, and summers are thin."
+caution_c = "Ships under 100 metres, and everything within 250 metres of the shore at Suez, are not in the counts."
+caution_d = "A picture does not tell who a ship is or why she waits. Some anchored off Suez have no business with the canal."
+
+take_title = "Take the data, or count a day yourself"
+take_text = "Every day and every ship is in a plain table. The program reads the pictures straight from the open archive, needs no account and counts a day in about ten seconds."
+file_ad = "Anchorage, days (CSV)"
+file_as = "Anchorage, ships (CSV)"
+file_ld = "Bitter Lakes, days (CSV)"
+file_ls = "Bitter Lakes, ships (CSV)"
+file_t = "Official transits with sources (CSV)"
+by = "Made by Mustafa ElSherif. Updated every week while the satellites fly."
+credit = "Contains modified Copernicus Sentinel data 2017–2026, read from the Earth Search archive by Element 84. Not for navigation."
+
+[script]
+ships = { one = "{n} ship", other = "{n} ships" }
+giants = { one = "one of them about 300 metres or longer", other = "{n} of them about 300 metres or longer" }
+days = { one = "{n} day", other = "{n} days" }
+anchorage = "Suez anchorage"
+lakes = "Bitter Lakes"
+day_note = "{where}, {day} at {time} UTC, {giants}."
+day_note_none = "{where}, {day} at {time} UTC, none as long as 300 metres."
+all_note = "{where}, every ship from {from} to {to}. The lines show where ships anchor and where they pass."
+length = "{n} m long"
+held_alt = "The Great Bitter Lake from above on {day}."
+held_day = "{day}. Measured from this picture: {n} metres."
+held_glare = "{day}. Sunlight on the water spoils the measurement."
+held_gone = "{day}. She has sailed."
+traffic_alt = "Ships a day through the Suez Canal from 2017 to 2026, read from pictures of the Bitter Lakes and as reported by the canal. Both fall by more than half in 2024 and rise in 2026."
+table = ["Year", "Pictures used", "Ships a day, from pictures", "95% range", "Ships a day, reported"]
+failed = "The chart could not be loaded. Reload the page to try again."
+
+[[script.events]]
+day = "2021-03-19"
+area = "anchorage"
+text = "An ordinary Friday, four days before the canal closed"
+
+[[script.events]]
+day = "2021-03-29"
+area = "anchorage"
+text = "Six days without a passage"
+
+[[script.events]]
+day = "2021-04-13"
+area = "anchorage"
+text = "The queue has gone"
+
+[script.places]
+anchorage = [
+  { x = 760, y = 480, text = "Suez Bay", water = true, size = 15 },
+  { x = 1160, y = 3560, text = "Gulf of\nSuez", water = true, size = 21 },
+  { x = 2390, y = 720, text = "Sinai", size = 19 },
+  { x = 2140, y = 960, text = "Uyun Musa", size = 13, align = "left" },
+  { x = 1720, y = 1500, text = "Ras Misalla", size = 13, align = "left" },
+]
+lakes = [
+  { x = 700, y = 1130, text = "Great\nBitter Lake", water = true, size = 17 },
+  { x = 1880, y = 2760, text = "Small\nBitter Lake", water = true, size = 14 },
+  { x = 420, y = 470, text = "Deversoir", size = 13 },
+  { x = 30, y = 1440, text = "Fayid", size = 13, align = "left" },
+  { x = 590, y = 150, text = "To Port Said", size = 13, align = "right" },
+  { x = 2650, y = 2980, text = "To Suez", size = 13, align = "right" },
+]

@@ -29,6 +29,14 @@ def test_a_wake_is_not_part_of_the_ship(sea, water) -> None:
     assert mark.length == pytest.approx(200, abs=15)
 
 
+def test_a_dark_deck_does_not_cut_a_ship_in_two(sea, water) -> None:
+    draw(sea, 120, 100, 14, 3.5, 0, 35)
+    draw(sea, 120, 95.5, 5, 3.5, 0, 170)
+    draw(sea, 120, 104.5, 5, 3.5, 0, 170)
+    (mark,) = detect.marks(sea, water, water)
+    assert mark.length > 105
+
+
 def test_a_mark_near_the_shore_is_left_out(sea, water) -> None:
     draw(sea, 10, 100, 20, 3.5, 0, 170)
     clear = water.copy()

@@ -79,18 +79,30 @@ def measure(rows: np.ndarray, cols: np.ndarray, weight: np.ndarray) -> tuple[flo
 
 
 def hull(patch: np.ndarray, above: np.ndarray) -> np.ndarray:
-    """The solid part of a patch. A ship under way drags a wake that is fainter than she is."""
+    """The solid part of a patch. A ship under way drags a wake that is fainter than she is.
+
+    A dark deck can lie between a bright bow and a bright bridge, so parts that are up to
+    five pixels apart belong together.
+    """
     strong = min(float(np.percentile(above[patch], 90)), 150.0)
     core = patch & (above > HULL * strong)
-    parts, count = ndimage.label(core, EIGHT)
+    around = np.pad(core, 3)
+    joined = ndimage.binary_closing(around, EIGHT, iterations=3)[3:-3, 3:-3] & patch
+    parts, count = ndimage.label(joined | core, EIGHT)
     if count > 1:
-        core = parts == 1 + int(np.argmax(np.bincount(parts.ravel())[1:]))
+        light = ndimage.sum_labels(above * core, parts, np.arange(1, count + 1))
+        core &= parts == 1 + int(np.argmax(light))
     return np.asarray(core)
 
 
-def marks(picture: np.ndarray, water: np.ndarray, open_water: np.ndarray) -> list[Mark]:
+def marks(
+    picture: np.ndarray,
+    water: np.ndarray,
+    open_water: np.ndarray,
+    ground: tuple[np.ndarray, np.ndarray] | None = None,
+) -> list[Mark]:
     """Bright patches on the open water that could be ships."""
-    ground = background(picture, water)
+    ground = ground or background(picture, water)
     if ground is None:
         return []
     above = picture - ground[0]

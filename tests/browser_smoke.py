@@ -39,7 +39,7 @@ def walk(page: Page, address: str, queue: int) -> None:
     assert wide <= 0, f"the page is {wide} pixels too wide"
 
     page.locator("#mark").click()
-    assert page.locator(".found").is_visible()
+    assert page.locator(".found.a").is_visible()
     page.locator("#next").click()
     later = now.inner_text()
     assert str(queue) not in later

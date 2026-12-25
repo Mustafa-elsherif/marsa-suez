@@ -1,0 +1,25 @@
+name: A ship was missed, or a mark is not a ship
+description: Tell where the count is wrong
+labels: [count]
+body:
+  - type: dropdown
+    id: water
+    attributes:
+      label: Which water?
+      options: [Suez anchorage, Bitter Lakes]
+    validations:
+      required: true
+  - type: input
+    id: day
+    attributes:
+      label: Which day?
+      placeholder: "2021-03-29"
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where, and what is there?
+      description: Longitude and latitude if you have them, or a screenshot of the page.
+    validations:
+      required: true

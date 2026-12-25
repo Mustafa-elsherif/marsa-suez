@@ -39,6 +39,10 @@ A workflow runs the last one every Monday and publishes the page again.
 
 ## How a ship is found
 
+![How it works. Infrared picture: Water swallows the light and steel throws it back (Cloud or glare: day left out). Bright marks: Centre, length, width and heading from the spread of light. Three networks: They vote: ship, cloud, foam or wake (Not a ship). Known objects: Buoys and islets are taken out by a list. The record: 42,000 ships since 2017.](docs/diagrams/how-it-works.webp)
+
+![South of the canal, March 2021. Ships at anchor before the Ever Given ran aground, and six days after.](docs/diagrams/results.webp)
+
 1. Near-infrared light is swallowed by water and thrown back by steel, so hulls stand out as bright marks.
 2. Each mark is measured from the spread of its light: centre, length, width and heading.
 3. Three small neural networks, trained on 1,207 marks labelled by hand, vote on whether it is a ship or a cloud, foam or a wake.

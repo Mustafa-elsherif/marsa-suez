@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use Marsa or its record of ships, please cite it as below.
+title: "Marsa: ships at the Suez Canal, counted from free satellite pictures"
+type: dataset
+authors:
+  - family-names: ElSherif
+    given-names: Mustafa
+version: 0.1.0
+date-released: 2026-12-25
+license: MIT
+repository-code: https://github.com/Mustafa-elsherif/marsa-suez
+url: https://mustafa-elsherif.github.io/marsa-suez/
+keywords: [Suez Canal, shipping, Sentinel-2, remote sensing, ship detection, Egypt]

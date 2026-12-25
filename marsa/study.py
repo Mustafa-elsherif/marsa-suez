@@ -120,3 +120,19 @@ def gauge(days: Sequence[Day], known: Sequence[Official]) -> Gauge:
         float(np.corrcoef(x, y)[0, 1]),
         float(np.sqrt(np.mean(np.square(misses)))),
     )
+
+
+def latest(days: Sequence[Day], back: int = 6) -> dict[str, object]:
+    """The last day that can be counted, beside the ones before it, for whoever wants one number."""
+    good = usable(days)
+    if not good:
+        raise ValueError("no day can be counted")
+    last, before = good[-1], good[-1 - back : -1]
+    return {
+        "day": last.day,
+        "time": last.time,
+        "ships": last.ships,
+        "giants": last.giants,
+        "mean_before": round(sum(d.ships for d in before) / len(before), 1) if before else None,
+        "days_before": len(before),
+    }

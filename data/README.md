@@ -26,3 +26,7 @@ Two waters, two tables each, in plain CSV. Times are UTC.
 | `sure` | how sure the networks are that it is a ship, from 0 to 1 |
 
 `transits.csv` holds the canal's own figures and where each was reported: `period` is a year or a month, `ships` the transits in it, `source` the article.
+
+## On the page
+
+The same tables lie beside the page, under names such as `data/lakes-ships.csv`. For a program that wants one number there is [`data/latest.json`](https://mustafa-elsherif.github.io/marsa-suez/data/latest.json): for each water, the last day that could be counted, its ships and giants, and the mean of the six counted days before it. It is written again every Monday.

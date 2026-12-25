@@ -249,6 +249,7 @@ def main() -> None:
         for table in ("days", "ships"):
             shutil.copy(data / name / f"{table}.csv", out / "data" / f"{name}-{table}.csv")
     shutil.copy(data / "transits.csv", out / "data" / "transits.csv")
+    save("latest", {name: study.latest(book.days(name, data)) for name in AREAS})
     save("series", series(data))
     save("held", held(data))
     values = numbers(data)

@@ -71,3 +71,12 @@ def test_the_official_table_has_a_source_for_every_figure() -> None:
     assert len(rows) >= 9
     assert all(r.source.startswith("https://") for r in rows)
     assert all(20 < r.a_day < 90 for r in rows)
+
+
+def test_the_latest_day_is_one_that_can_be_counted() -> None:
+    days = [day(f"2026-01-{d:02}", d) for d in range(1, 10)] + [day("2026-01-20", 99, usable=False)]
+    said = study.latest(days, back=4)
+    assert (said["day"], said["ships"], said["mean_before"]) == ("2026-01-09", 9, 6.5)
+    assert study.latest(days[:1])["mean_before"] is None
+    with pytest.raises(ValueError, match="no day"):
+        study.latest(days[-1:])

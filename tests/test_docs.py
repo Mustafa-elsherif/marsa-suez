@@ -1,4 +1,4 @@
-"""What the documents point to is there, and the tables have the columns that data/README.md explains."""
+"""The documents point to what is there, and explain every column of the tables."""
 
 import csv
 import re

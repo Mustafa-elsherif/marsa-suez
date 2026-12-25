@@ -71,7 +71,7 @@ The 95% ranges come from drawing the days again with replacement 4,000 times, th
 | Ships in the lakes, 2023 → February 2024 to December 2025 | −64% | < 0.001 |
 | Ships in the anchorage, same periods | +3% | 0.63 |
 | Ships of about 300 m or more in the anchorage, same periods | −80% | < 0.001 |
-| Ships in the lakes, August to December 2025 → 2026 | +85% | < 0.001 |
+| Ships in the lakes, 1 August to 18 December, 2025 → 2026 | +89% | < 0.001 |
 
 ## What it cannot say
 

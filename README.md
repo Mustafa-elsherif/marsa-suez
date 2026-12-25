@@ -12,7 +12,7 @@ What the count shows:
 
 - **The Ever Given.** 25 ships lay at anchor south of the canal on 19 March 2021, and 153 on 29 March, when she had closed it for six days.
 - **The Red Sea.** From February 2024 the Bitter Lakes, halfway through the canal, held 64% fewer ships than in 2023.
-- **The return.** From August to December 2026 the lakes held 85% more ships than in the same months of 2025.
+- **The return.** Since August 2026 the lakes have held nearly twice as many ships as in the same months a year before: 22 on average, against 12.
 
 ## Can it be believed?
 
